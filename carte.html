@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radar ISS & Météo API - BTS 2 IIR</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Bibliothèque Leaflet pour la carte interactive -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+
+    <h1>Radar ISS & Météo Temps Réel</h1>
+    <p class="subtitle"><a href="index.html" style="color: #38bdf8; text-decoration: none;">← Retour au Dashboard principal</a></p>
+
+    <div class="grid">
+        <!-- Carte 1 : Télémétrie ISS en direct -->
+        <div class="card">
+            <h2>🛰️ Télémétrie Station Spatiale (ISS)</h2>
+            <div class="result-box" id="issData">
+                Connexion au satellite en cours...
+            </div>
+            <button onclick="centrerSurISS()" style="margin-top: 12px; width: 100%;">Recentrer la carte sur l'ISS</button>
+        </div>
+
+        <!-- Carte 2 : Météo par API REST -->
+        <div class="card">
+            <h2>🌦️ Météo en Direct (API Open-Meteo)</h2>
+            <div class="input-group">
+                <div style="flex: 1;">
+                    <label for="villeInput">Nom de la ville</label>
+                    <input type="text" id="villeInput" placeholder="Ex: Dakar, Paris, Tokyo" value="Dakar">
+                </div>
+                <div style="display: flex; align-items: flex-end;">
+                    <button onclick="chercherMeteo()">Rechercher</button>
+                </div>
+            </div>
+            <div class="result-box" id="meteoResult">
+                Chargement de la météo...
+            </div>
+        </div>
+
+        <!-- Carte 3 : Carte du Monde Interactive (Pleine largeur) -->
+        <div class="card full-width">
+            <h2>🌍 Suivi Orbital en Temps Réel (Actualisation 5s)</h2>
+            <div id="map" style="height: 360px; width: 100%; border-radius: 8px; z-index: 1;"></div>
+        </div>
+    </div>
+
+    <script src="carte.js"></script>
+</body>
+</html>

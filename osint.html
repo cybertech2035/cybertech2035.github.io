@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspecteur IP & Domaine Mail - BTS 2 IIR</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Inspecteur Technique IP & Mail</h1>
+    <p class="subtitle"><a href="index.html" style="color: #38bdf8; text-decoration: none;">← Retour au Dashboard principal</a></p>
+
+    <div class="grid">
+        <!-- Carte 1 : Inspecteur d'Adresse IP -->
+        <div class="card">
+            <h2>🌐 Analyse d'Adresse IP (GeoIP & ASN)</h2>
+            <div class="input-group">
+                <div style="flex: 1;">
+                    <label for="targetIp">Adresse IPv4 ou IPv6 publique</label>
+                    <input type="text" id="targetIp" placeholder="Ex: 8.8.8.8 ou 1.1.1.1" value="8.8.8.8">
+                </div>
+                <div style="display: flex; align-items: flex-end; gap: 6px;">
+    <button onclick="inspecterIP()">Analyser</button>
+    <button onclick="chargerMonIP()" class="copy-btn" style="padding: 10px;">Mon IP</button>
+</div>
+            </div>
+            <div class="result-box" id="ipInfoResult">
+                Entrez une adresse IP publique pour voir son opérateur et son ASN.
+            </div>
+        </div>
+
+        <!-- Carte 2 : Inspecteur Technique de Domaine Mail -->
+        <div class="card">
+            <h2>📧 Audit DNS d'une Adresse E-mail</h2>
+            <div class="input-group">
+                <div style="flex: 1;">
+                    <label for="targetEmail">Adresse e-mail à vérifier</label>
+                    <input type="email" id="targetEmail" placeholder="Ex: contact@github.com" value="contact@github.com">
+                </div>
+                <div style="display: flex; align-items: flex-end;">
+                    <button onclick="inspecterMail()">Vérifier DNS</button>
+                </div>
+            </div>
+            <div class="result-box" id="mailInfoResult">
+                Vérifie la validité du domaine, les serveurs MX et la sécurité SPF.
+            </div>
+        </div>
+    </div>
+
+    <script src="osint.js"></script>
+</body>
+</html>

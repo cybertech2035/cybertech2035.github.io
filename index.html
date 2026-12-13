@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard BTS IIR2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Espace BTS IIR2</h1>
+    <p class="subtitle">Pour le Flemmard</p>
+
+    <div class="grid">
+        <!-- Carte 1 : Accès Rapides -->
+        <div class="card">
+            <h2>🚀 Mes Outils & Ressources BTS</h2>
+            
+            <label>Quotidien & Cours</label>
+            <div class="links">
+                <a href="osint.html" >🔍 Inspecteur IP & Mail</a>
+                <a href="carte.html" >🛰️ Radar ISS & Météo</a>
+                <a href="revision.html" >🎯 Quiz & Cisco</a>
+                <a href="https://google.com" target="_blank">Google Drive</a>
+                <a href="https://google.com" target="_blank">Gmail</a>
+                <a href="https://whatsapp.com" target="_blank">WhatsApp</a>
+                <a href="https://github.com" target="_blank">GitHub</a>
+                <a href="https://netacad.com" target="_blank">NetAcad</a>
+                <a href="https://excalidraw.com" target="_blank">Excalidraw</a>
+            </div>
+
+            <label>Réseau, Dev & Électronique</label>
+            <div class="links" style="margin-bottom: 0;">
+                <a href="https://explainshell.com" target="_blank">ExplainShell</a>
+                <a href="https://github.io" target="_blank">CyberChef</a>
+                <a href="https://regex101.com" target="_blank">Regex101</a>
+                <a href="https://he.net" target="_blank">BGP Toolkit</a>
+                <a href="https://falstad.com" target="_blank">Falstad (Circuits)</a>
+                <a href="https://wokwi.com" target="_blank">Wokwi (ESP32/Arduino)</a>
+            </div>
+        </div>
+
+        <!-- Carte 2 : Commandes Windows -->
+        <div class="card">
+            <h2>💻 Commandes Windows (CMD / Win+R)</h2>
+            <div class="cmd-row">
+                <div><code>ncpa.cpl</code><span>Cartes réseau (Win+R)</span></div>
+                <button class="copy-btn" onclick="copierCmd('ncpa.cpl', this)">Copier</button>
+            </div>
+            <div class="cmd-row">
+                <div><code>ipconfig /all</code><span>IP, MAC, Passerelle, DNS</span></div>
+                <button class="copy-btn" onclick="copierCmd('ipconfig /all', this)">Copier</button>
+            </div>
+            <div class="cmd-row">
+                <div><code>ping 8.8.8.8 -t</code><span>Test connexion continu</span></div>
+                <button class="copy-btn" onclick="copierCmd('ping 8.8.8.8 -t', this)">Copier</button>
+            </div>
+            <div class="cmd-row">
+                <div><code>tracert -d 8.8.8.8</code><span>Chemin des routeurs</span></div>
+                <button class="copy-btn" onclick="copierCmd('tracert -d 8.8.8.8', this)">Copier</button>
+            </div>
+            <div class="cmd-row">
+                <div><code>netstat -ano</code><span>Ports ouverts & PID</span></div>
+                <button class="copy-btn" onclick="copierCmd('netstat -ano', this)">Copier</button>
+            </div>
+            <div class="cmd-row" style="margin-bottom: 0;">
+                <div><code>arp -a</code><span>Table correspondance IP/MAC</span></div>
+                <button class="copy-btn" onclick="copierCmd('arp -a', this)">Copier</button>
+            </div>
+        </div>
+
+        <!-- Carte 3 : Calculateur Sous-Réseau IPv4 -->
+        <div class="card">
+            <h2>🌐 Calculateur Sous-Réseau IPv4</h2>
+            <div class="input-group">
+                <div style="flex: 2;">
+                    <label for="ipInput">Adresse IPv4</label>
+                    <input type="text" id="ipInput" placeholder="Ex: 192.168.10.25" value="192.168.10.25">
+                </div>
+                <div style="flex: 1;">
+                    <label for="cidrInput">Masque (CIDR)</label>
+                    <input type="number" id="cidrInput" placeholder="24" value="24" min="1" max="32">
+                </div>
+                <div style="display: flex; align-items: flex-end;">
+                    <button onclick="calculerIP()">Calculer</button>
+                </div>
+            </div>
+            <div class="result-box" id="ipResult"></div>
+        </div>
+
+        <!-- Carte 4 : Convertisseur Réseau -->
+        <div class="card">
+            <h2>🔢 Convertisseur Décimal / Binaire / Hexa</h2>
+            <div class="input-group">
+                <div style="flex: 1;">
+                    <label for="decInput">Nombre décimal (ex: octet 0 à 255)</label>
+                    <input type="number" id="decInput" placeholder="Ex: 192" value="192" min="0" max="4294967295" oninput="convertirBase()">
+                </div>
+                <div style="display: flex; align-items: flex-end;">
+                    <button onclick="convertirBase()">Convertir</button>
+                </div>
+            </div>
+            <div class="result-box" id="convResult"></div>
+        </div>
+
+        <!-- Carte 5 : Calculateur Électronique -->
+        <div class="card">
+            <h2>⚡ Calculateur Électronique (LED & Loi d'Ohm)</h2>
+            <div class="input-group">
+                <div style="flex: 1;">
+                    <label for="uAlim">Tension Alim (V)</label>
+                    <input type="number" id="uAlim" value="5" step="0.1" oninput="calculerLed()">
+                </div>
+                <div style="flex: 1;">
+                    <label for="uLed">Tension LED (V)</label>
+                    <input type="number" id="uLed" value="2" step="0.1" oninput="calculerLed()">
+                </div>
+                <div style="flex: 1;">
+                    <label for="iLed">Courant (mA)</label>
+                    <input type="number" id="iLed" value="20" oninput="calculerLed()">
+                </div>
+            </div>
+            <div class="result-box" id="ledResult"></div>
+        </div>
+
+        <!-- Carte 6 : Veille Tech, Cyber & Électronique -->
+        <div class="card">
+            <h2>📰 Veille Tech, Cyber & Électronique</h2>
+            <div class="input-group" style="margin-bottom: 10px;">
+                <select id="feedSelect" onchange="chargerActus()" style="background: var(--code-bg); border: 1px solid #475569; color: white; padding: 9px; border-radius: 6px; width: 100%;">
+                    <option value="cert">🛡️ CERT-FR (Alertes Cybersécurité)</option>
+                    <option value="korben">💻 Korben (Tech, Linux & Bidouille)</option>
+                    <option value="hackaday">🔌 Hackaday (Électronique & Embarqué)</option>
+                </select>
+                <button onclick="chargerActus()">Actualiser</button>
+            </div>
+            <div class="result-box" id="newsFeed" style="max-height: 145px; overflow-y: auto;">
+                Chargement des dernières actualités...
+            </div>
+        </div>
+
+        <!-- Carte 7 : Bloc-notes Local -->
+        <div class="card full-width">
+            <h2>📝 Pense-bête (Sauvegarde Auto)</h2>
+            <textarea id="notes" style="height: 110px;" placeholder="Notez ici vos tâches, vos commandes Linux/Cisco ou vos notes de TP..."></textarea>
+            <span class="status" id="saveStatus">Prêt</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
